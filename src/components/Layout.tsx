@@ -14,9 +14,9 @@ interface LogoWordmarkProps {
 export const LogoWordmark: React.FC<LogoWordmarkProps> = ({ variant = 'lightHeader' }) => {
   const isLight = variant === 'lightHeader';
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
+    <span className="inline-flex items-center gap-2 sm:gap-2.5 select-none min-w-0">
       <span
-        className={`inline-flex h-10 w-10 items-center justify-center rounded-lg overflow-hidden shrink-0 ${
+        className={`inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg overflow-hidden shrink-0 ${
           isLight ? 'mix-blend-multiply' : 'mix-blend-lighten'
         }`}
       >
@@ -26,16 +26,16 @@ export const LogoWordmark: React.FC<LogoWordmarkProps> = ({ variant = 'lightHead
           className="w-full h-full object-cover scale-[1.55]"
         />
       </span>
-      <span className="flex flex-col leading-none text-left">
+      <span className="flex flex-col leading-none text-left min-w-0">
         <span
-          className={`text-[14px] sm:text-[15px] font-bold tracking-[-0.02em] ${
+          className={`text-[13px] sm:text-[15px] font-bold tracking-[-0.02em] truncate ${
             isLight ? 'text-[#141B34]' : 'text-white'
           }`}
         >
           PRIMEedu
         </span>
         <span
-          className={`text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] ${
+          className={`text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.09em] sm:tracking-[0.14em] whitespace-nowrap ${
             isLight ? 'text-[#1B7295]' : 'text-[#D9A441]'
           }`}
         >
@@ -61,7 +61,7 @@ const NAV_LINKS = [
 export const Navbar: React.FC<NavbarProps> = ({ onSectionClick }) => {
   return (
     <header className="sticky top-0 z-40 w-full bg-[#F4F6FA]/95 backdrop-blur-md border-b border-[#141B34]/10">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <div className="max-w-[1240px] mx-auto px-3 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
         <a
           href="#top"
           onClick={(e) => {
@@ -70,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSectionClick }) => {
             if (scroller) scroller.scrollTo({ top: 0, behavior: 'smooth' });
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="focus:outline-none shrink-0"
+          className="focus:outline-none min-w-0 shrink"
           aria-label={BUSINESS_CONFIG.styledLogoText}
         >
           <LogoWordmark variant="lightHeader" />
@@ -89,21 +89,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onSectionClick }) => {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <a
             href={`tel:${BUSINESS_CONFIG.phones.primaryTel}`}
             aria-label={`Call ${BUSINESS_CONFIG.phones.primaryDisplay}`}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#141B34]/15 bg-white text-[#141B34] hover:border-[#1B7295] hover:text-[#1B7295] text-[13px] font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-full border border-[#141B34]/15 bg-white text-[#141B34] hover:border-[#1B7295] hover:text-[#1B7295] text-[13px] font-semibold transition-colors"
           >
-            <Phone className="w-3.5 h-3.5 text-[#1B7295] shrink-0" />
+            <Phone className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#1B7295] shrink-0" />
             <span className="hidden sm:inline">{BUSINESS_CONFIG.phones.primaryDisplay}</span>
-            <span className="sm:hidden">Call</span>
           </a>
 
           <button
             type="button"
             onClick={() => onSectionClick('contact')}
-            className="inline-flex items-center justify-center rounded-full bg-[#E4572E] hover:bg-[#C94620] text-white px-3.5 sm:px-4 py-2 text-[12.5px] sm:text-[13.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center rounded-full bg-[#E4572E] hover:bg-[#C94620] text-white px-3 sm:px-4 py-2 text-[12px] sm:text-[13.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
           >
             <span className="hidden sm:inline">Book a counselling session</span>
             <span className="sm:hidden">Book session</span>
@@ -114,14 +113,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onSectionClick }) => {
       {/* Mobile & tablet navigation strip */}
       <nav
         aria-label="Mobile navigation"
-        className="flex lg:hidden items-center justify-center gap-4 sm:gap-6 px-4 pb-2.5 overflow-x-auto"
+        className="flex lg:hidden items-center justify-between sm:justify-center gap-2 sm:gap-6 px-3 sm:px-4 pb-2.5 overflow-x-auto"
       >
         {NAV_LINKS.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => onSectionClick(item.id)}
-            className="text-[13px] font-medium text-[#141B34]/85 hover:text-[#1B7295] whitespace-nowrap cursor-pointer"
+            className="text-[12.5px] sm:text-[13px] font-medium text-[#141B34]/85 hover:text-[#1B7295] whitespace-nowrap cursor-pointer"
           >
             {item.label}
           </button>
